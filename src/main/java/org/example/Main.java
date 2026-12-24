@@ -1,15 +1,18 @@
 package org.example;
 
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        OrderRepository repository =
-                new PostgreSQLOrderRepository();
+        AnnotationConfigApplicationContext context =
+                new AnnotationConfigApplicationContext("org.example");
 
-        OrderService service =
-                new OrderService(repository);
+        OrderService service = context.getBean(OrderService.class);
 
         service.placeOrder();
+
+        context.close();
     }
 }
