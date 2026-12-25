@@ -9,9 +9,17 @@ public class Main {
         AnnotationConfigApplicationContext context =
                 new AnnotationConfigApplicationContext("org.example");
 
-        OrderService service = context.getBean(OrderService.class);
+        PaymentService service1 =
+                context.getBean(PaymentService.class);
 
-        service.placeOrder();
+        PaymentService service2 =
+                context.getBean(PaymentService.class);
+
+        PaymentService service3 =
+                context.getBean(PaymentService.class);
+
+        System.out.println("Same object? " + (service1 == service2));
+        System.out.println("Same object? " + (service2 == service3));
 
         context.close();
     }
