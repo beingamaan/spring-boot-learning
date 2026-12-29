@@ -7,19 +7,12 @@ public class Main {
     public static void main(String[] args) {
 
         AnnotationConfigApplicationContext context =
-                new AnnotationConfigApplicationContext("org.example");
+                new AnnotationConfigApplicationContext(AppConfig.class);
 
-        PaymentService service1 =
-                context.getBean(PaymentService.class);
+        PaymentGateway gateway =
+                context.getBean(PaymentGateway.class);
 
-        PaymentService service2 =
-                context.getBean(PaymentService.class);
-
-        PaymentService service3 =
-                context.getBean(PaymentService.class);
-
-        System.out.println("Same object? " + (service1 == service2));
-        System.out.println("Same object? " + (service2 == service3));
+        gateway.processPayment();
 
         context.close();
     }
